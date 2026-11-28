@@ -15,7 +15,7 @@ cmake ${CMAKE_ARGS} \
       ..
 
 cmake --build . -j${CPU_COUNT}
-if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" ]]; then
+if [[ "${CONDA_BUILD_CROSS_COMPILATION:-}" != "1" || "${CROSSCOMPILING_EMULATOR}" != "" ]]; then
   ctest --progress --output-on-failure || (cat ./Testing/Temporary/LastTest.log && exit 1)
 fi
 cmake --install .

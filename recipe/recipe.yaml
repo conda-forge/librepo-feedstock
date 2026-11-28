@@ -14,7 +14,7 @@ source:
     - patches/0003-drop-ntlm-test-assertion.patch
 
 build:
-  number: 8
+  number: 9
   skip: not linux
 
 outputs:
